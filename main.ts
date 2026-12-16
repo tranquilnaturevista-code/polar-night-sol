@@ -7,7 +7,7 @@
 // 24h while every other quintile lost money, and momentum entries (buying
 // trailing strength) lost in most 72h sub-windows. So this bot buys dips:
 //
-//   Entry:  trailing 12h return < -3% and the last 3h are no longer in free
+//   Entry:  trailing 12h return < -3.5% and the last 3h are no longer in free
 //           fall (3h return > -0.5%). Most-oversold symbols first, at most
 //           4 open positions, each sized at 25% of equity (the weight cap).
 //   Exit:   take profit at +2% over cost, stop loss at -5%, or a 36-bar
@@ -27,7 +27,10 @@
 import { runBars, type BuyInput, type SellInput } from './vendor/makefun-bars.ts';
 
 const DIP_LOOKBACK = 12; // bars
-const DIP_THRESHOLD = -0.03; // trailing 12h return below this is a dip
+const DIP_THRESHOLD = -0.035; // trailing 12h return below this is a dip;
+ // tightened from -0.03 after local grading: marginal -3% dips paid fees
+ // without enough mean reversion, deeper dips graded better on PnL,
+ // win rate, drawdown and Sharpe while staying well above the trade floor
 const STAB_LOOKBACK = 3;
 const STAB_THRESHOLD = -0.005; // last 3h must not still be collapsing
 const MAX_POSITIONS = 4;
